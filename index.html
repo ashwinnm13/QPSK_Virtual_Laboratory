@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QPSK Virtual Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div class="fixed-top">
+        <header class="lab-header">
+            <h1 class="main-title">Quadrature Phase Shift Keying</h1>
+            <div class="top-logo">
+                <img src="assets/images/univ_logo.png" alt="Puducherry Technological University Logo" class="univ-logo-img" height=60px width=auto>
+            </div>
+        </header>
+        <nav class="nav-bar">
+            <button class="nav-btn active" data-page="aim">Aim</button>
+            <button class="nav-btn" data-page="theory">Theory</button>
+            <button class="nav-btn" data-page="procedure">Procedure</button>
+            <button class="nav-btn" data-page="pretest">Pretest</button>
+            <button class="nav-btn" data-page="simulation">Simulation</button>
+            <button class="nav-btn" data-page="posttest">PostTest</button>
+            <button class="nav-btn" data-page="results">Results</button>
+        </nav>
+        <div class="nav-divider"></div>
+    </div>
+
+    <main class="content-wrapper">
+        <div class="glass-container">
+            <section id="aim" class="page-content active">
+                <h2 class="section-title">Aim of the Experiment</h2>
+                <div class="aim-points">
+                    <p>• <strong>Fundamental Principle:</strong> To study the conversion of a serial binary bitstream into parallel <b>In-phase (I)</b> and <b>Quadrature (Q)</b> components, demonstrating how QPSK achieves double the spectral efficiency of BPSK by transmitting two bits per symbol.</p>
+                    <p>• <strong>Time-Domain Analysis:</strong> To analyze the orthogonal nature of Sine and Cosine carriers and observe the four distinct phase transitions (45°, 135°, 225°, 315°) that occur in the modulated QPSK waveform during bit transitions.</p>
+                    <p>• <strong>Vector Space Mapping:</strong> To visualize the relationship between digital dibit sequences (00, 01, 11, 10) and their geometric representation on a <b>Constellation Diagram</b>, verifying the coordinate mapping of signals in a two-dimensional signal space.</p>
+                </div>
+            </section>
+
+            <section id="theory" class="page-content">
+    <h2 class="section-title">Comprehensive Theory: Quadrature Phase Shift Keying</h2>
+    
+    <div class="theory-container">
+        <div class="theory-block">
+            <h3>1. Introduction and Principle</h3>
+            <p>Quadrature Phase Shift Keying (QPSK) is a sophisticated form of digital modulation that falls under the Phase Shift Keying (PSK) family. Unlike Binary Phase Shift Keying (BPSK) which uses two phases, QPSK utilizes four distinct phase states. This enables each symbol to represent two binary bits, a pair known as a "dibit".</p>
+            <p>The primary advantage of QPSK is its <b>Spectral Efficiency</b>. Since two bits are transmitted per symbol, it carries double the information in the same frequency bandwidth compared to BPSK. The mathematical representation of the modulated carrier is:</p>
+            <div class="equation-box">
+                $$s(t) = \sqrt{\frac{2E_s}{T_s}} \cos\left(2\pi f_c t + (2n-1)\frac{\pi}{4}\right), \quad n=1, 2, 3, 4$$
+            </div>
+        </div>
+
+        <div class="theory-block">
+            <h3>2. QPSK Modulator</h3>
+            <p>The QPSK modulator architecture uses a serial-to-parallel converter to split the incoming high-speed bitstream into two slower streams: even and odd bits. These streams independently modulate two orthogonal carriers (Sine and Cosine) which are then combined to form the final QPSK waveform.</p>
+            
+            <div class="theory-image-wrapper">
+                <img src="assets/images/qpsk_block_diagram.png" alt="QPSK Modulator Block Diagram" class="theory-diag" width="600" height="400">
+                <p class="caption">Figure 1: Block Diagram of a QPSK Modulator</p>
+            </div>
+        </div>
+
+        <div class="theory-block">
+            <h3>3. In-Phase and Quadrature Components</h3>
+            <p>Using trigonometric identities, the QPSK signal can be decomposed into two orthogonal basis functions: a Cosine carrier (In-phase) and a Sine carrier (Quadrature). This allows for independent modulation of the two bit streams:</p>
+            <div class="equation-box">
+                $$s(t) = I \cos(2\pi f_c t) - Q \sin(2\pi f_c t)$$
+            </div>
+            <p>Where <b>$I$</b> and <b>$Q$</b> are determined by the input dibits ($d_{even}, d_{odd}$), typically taking values of $+1$ or $-1$.</p>
+        </div>
+
+        <div class="theory-block">
+            <h3>4. Constellation Mapping and Gray Coding</h3>
+            <p>To minimize the <b>Bit Error Rate (BER)</b>, QPSK uses <b>Gray Coding</b>. In a Gray-coded constellation, adjacent symbols differ by only one bit. This ensures that a single symbol error results in only a single bit error rather than two.</p>
+            
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Binary Input ($m$)</th>
+                        <th>Phase ($\theta$)</th>
+                        <th>I-Component</th>
+                        <th>Q-Component</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>11</td><td>$45^\circ$ ($\pi/4$)</td><td>$+1/\sqrt{2}$</td><td>$+1/\sqrt{2}$</td></tr>
+                    <tr><td>01</td><td>$135^\circ$ ($3\pi/4$)</td><td>$-1/\sqrt{2}$</td><td>$+1/\sqrt{2}$</td></tr>
+                    <tr><td>00</td><td>$225^\circ$ ($5\pi/4$)</td><td>$-1/\sqrt{2}$</td><td>$-1/\sqrt{2}$</td></tr>
+                    <tr><td>10</td><td>$315^\circ$ ($7\pi/4$)</td><td>$+1/\sqrt{2}$</td><td>$-1/\sqrt{2}$</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="theory-block">
+            <h3>5. Bandwidth Efficiency</h3>
+            <p>In QPSK, the symbol duration is defined as $T_s = 2T_b$, where $T_b$ is the bit duration. Consequently, the symbol rate (baud rate) is half the bit rate ($R_s = R_b/2$).</p>
+            <div class="equation-box">
+                $$\eta = \frac{\text{Data Rate}}{\text{Bandwidth}} = 2 \text{ bits/sec/Hz}$$
+            </div>
+        </div>
+
+        <div class="theory-block">
+            <h3>6. Probability of Bit Error (BER)</h3>
+            <p>QPSK provides the same BER performance as BPSK but at twice the data rate. The probability of bit error in an Additive White Gaussian Noise (AWGN) channel is:</p>
+            <div class="equation-box">
+                $$P_b = Q\left( \sqrt{\frac{2E_b}{N_0}} \right)$$
+            </div>
+        </div>
+
+        <div class="theory-grid">
+            <div class="theory-card">
+                <h4>Key Advantages</h4>
+                <ul>
+                    <li>High spectral efficiency (2 bits/symbol).</li>
+                    <li>Robust against noise compared to 16-QAM.</li>
+                    <li>Constant envelope signal allows for efficient amplifier usage.</li>
+                </ul>
+            </div>
+            <div class="theory-card">
+                <h4>Major Disadvantages</h4>
+                <ul>
+                    <li>Higher circuit complexity (requires I/Q splitting).</li>
+                    <li>$180^\circ$ phase shifts can cause envelope dips.</li>
+                    <li>Susceptible to phase ambiguity in carrier recovery.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+            <section id="procedure" class="page-content">
+    <h2 class="section-title">Procedure</h2>
+    <div class="theory-block">
+        <h1 class="procedure-sub">Phase I: System Initialization</h1>
+        <p>The virtual QPSK transmitter requires sequential activation of its modular components. This phase mimics the physical setup of a hardware laboratory bench.</p>
+        <ol class="detailed-list">
+            <li><strong>Transmitter Path Activation:</strong> Navigate to the <b>Simulation</b> tab. Click on the functional blocks in the chronological order of signal flow:
+                <ul>
+                    <li><i>Serial Data Source → I/Q Bit Splitter → Balanced Modulators → Oscilloscope.</i></li>
+                </ul>
+            </li>
+            <li><strong>Initialization Check:</strong> Ensure the "Lab Area" becomes visible once the final block is clicked. This indicates the carrier oscillators and multiplexers are synchronized.</li>
+        </ol>
+
+        <h1 class="procedure-sub">Phase II: Signal Configuration</h1>
+        <p>In this phase, the user defines the digital and analog characteristics of the communication link.</p>
+        <ol class="detailed-list" start="3">
+            <li><strong>Defining the Bitstream:</strong> Input a sequence of exactly 8 binary bits (e.g., <code>10110001</code>) into the <b>BITS</b> field. 
+                <br><i>Note: QPSK will group these into four distinct dibits (10, 11, 00, 01).</i></li>
+            <li><strong>Carrier Tuning:</strong> Set the <b>Carrier Frequency (Hz)</b>. A lower frequency (e.g., 2Hz) is recommended for visual clarity of phase transitions.</li>
+            <li><strong>Amplitude Scaling:</strong> Adjust the <b>AMP (V)</b> to 2.0V or higher to ensure the signal-to-noise ratio is sufficient for constellation mapping.</li>
+            <li><strong>Execution:</strong> Click the <span class="cyber-highlight">UPDATE SCOPE</span> button to generate the waveforms.</li>
+        </ol>
+
+        <h1 class="procedure-sub">Phase III: Time-Domain & Vector Analysis</h1>
+        <p>The final phase involves analyzing how information is encoded into the carrier phase.</p>
+        <ol class="detailed-list" start="7">
+            <li><strong>Input Verification (CH1):</strong> Select CH1 to observe the Unipolar-to-Bipolar conversion of your serial input.</li>
+            <li><strong>I/Q Analysis (CH2):</strong> Switch to CH2. Observe how the <b>In-phase (Even bits)</b> and <b>Quadrature (Odd bits)</b> streams are delayed and held for two bit-durations ($T_s = 2T_b$).</li>
+            <li><strong>Phase Shift Detection (CH4):</strong> Select CH4. Identify the four possible phase states:
+                <ul>
+                    <li>Verify that bit pair '11' corresponds to $45^\circ$ and '00' to $225^\circ$.</li>
+                </ul>
+            </li>
+            <li><strong>Constellation Verification (CH5):</strong> Open the Constellation Plot. Use the <b>Volt/Div</b> knob to scale the plot. Confirm that all four points reside in their respective quadrants ($Q_1$ to $Q_4$).</li>
+            <li><strong>Data Logging:</strong> Navigate to the <b>Results</b> tab to view the automated truth table generated by your specific bit sequence.</li>
+        </ol>
+    </div>
+</section>
+
+            <section id="simulation" class="page-content">
+                <h2 class="section-title">QPSK Virtual Lab</h2>
+                <div class="diagram-container" id="diagramContainer">
+                    <div class="diagram-block" style="left:5%; top:40%;" data-order="1">BINARY INPUT</div>
+                    <div class="diagram-block" style="left:30%; top:40%;" data-order="2">I/Q BIT SPLITTER</div>
+                    <div class="diagram-block" style="left:55%; top:40%;" data-order="3">QPSK MODULATOR</div>
+                    <div class="diagram-block" style="left:80%; top:40%;" data-order="4">OSCILLOSCOPE</div>
+                    <p class="diagram-hint">Click blocks in flow order to unlock the lab</p>
+                </div>
+
+                <div id="labArea" class="lab-hidden">
+                    <div class="control-dashboard">
+                        <div class="control-group">
+                            <div class="input-item"><label>BITS (MAX 8):</label><input type="text" id="bitInput" value="11001010" maxlength="8"></div>
+                            <div class="input-item"><label>FREQ (Hz):</label><input type="number" id="freqInput" value="2" min="1" max="10"></div>
+                            <div class="input-item"><label>AMP (V):</label><input type="number" id="ampInput" value="2" min="1" max="5"></div>
+                            <button id="runBtn" class="cyber-run-btn">UPDATE SCOPE</button>
+                        </div>
+                        <div class="knob-panel">
+                            <div class="knob-wrapper">
+                                <input type="range" id="timeKnob" min="0.5" max="2" step="0.1" value="1">
+                                <label>TIME / DIV</label><span id="timeVal">1.0x</span>
+                            </div>
+                            <div class="knob-wrapper">
+                                <input type="range" id="voltKnob" min="0.5" max="2" step="0.1" value="1">
+                                <label>VOLT / DIV</label><span id="voltVal">1.0x</span>
+                            </div>
+                        </div>
+                        <div class="channel-tabs">
+                            <button class="ch-tab active" data-ch="1">CH1: INPUT</button>
+                            <button class="ch-tab" data-ch="2">CH2: I & Q</button>
+                            <button class="ch-tab" data-ch="3">CH3: CARRIERS</button>
+                            <button class="ch-tab" data-ch="4">CH4: QPSK</button>
+                            <button class="ch-tab" data-ch="5">CH5: CONST.</button>
+                        </div>
+                    </div>
+                    <div class="scope-frame"><div id="scope"></div></div>
+                </div>
+            </section>
+
+            <section id="pretest" class="page-content">
+    <h2 class="section-title">Pre-Laboratory Assessment</h2>
+    <div class="quiz-container">
+        <form id="preQuiz">
+            <div class="quiz-item">
+                <p class="question-text">Q1. What does the "Quadrature" in QPSK signify?</p>
+                <label class="option-label"><input type="radio" name="q1" value="0"> Four different frequencies</label>
+                <label class="option-label"><input type="radio" name="q1" value="1"> Carriers separated by 90° phase shift</label>
+                <label class="option-label"><input type="radio" name="q1" value="0"> Four bits per second</label>
+            </div>
+            <div class="quiz-item">
+                <p class="question-text">Q2. How many bits are represented by one QPSK symbol?</p>
+                <label class="option-label"><input type="radio" name="q2" value="0"> 1 bit</label>
+                <label class="option-label"><input type="radio" name="q2" value="1"> 2 bits</label>
+                <label class="option-label"><input type="radio" name="q2" value="0"> 4 bits</label>
+            </div>
+            <div class="quiz-item">
+                <p class="question-text">Q3. QPSK is a type of:</p>
+                <label class="option-label"><input type="radio" name="q3" value="0"> Analog Modulation</label>
+                <label class="option-label"><input type="radio" name="q3" value="1"> Digital Phase Modulation</label>
+                <label class="option-label"><input type="radio" name="q3" value="0"> Frequency Shift Keying</label>
+            </div>
+            <div class="quiz-item">
+                <p class="question-text">Q4. How many distinct points are there on a QPSK constellation diagram?</p>
+                <label class="option-label"><input type="radio" name="q4" value="0"> 2</label>
+                <label class="option-label"><input type="radio" name="q4" value="1"> 4</label>
+                <label class="option-label"><input type="radio" name="q4" value="0"> 8</label>
+            </div>
+            <div class="quiz-item">
+                <p class="question-text">Q5. Compared to BPSK, QPSK uses ________ bandwidth for the same data rate.</p>
+                <label class="option-label"><input type="radio" name="q5" value="1"> Half the</label>
+                <label class="option-label"><input type="radio" name="q5" value="0"> Double the</label>
+                <label class="option-label"><input type="radio" name="q5" value="0"> The same</label>
+            </div>
+            <button type="button" class="cyber-run-btn" onclick="submitTest('preQuiz', 5)">Submit Pre-Test</button>
+        </form>
+    </div>
+</section>
+
+<section id="posttest" class="page-content">
+    <h2 class="section-title">Post-Laboratory Assessment</h2>
+    <div class="quiz-container">
+        <form id="postQuiz">
+            <div class="quiz-item">
+                <p class="question-text">Q1. If the input bit rate is 4800 bps, the QPSK symbol rate (baud) is:</p>
+                <label class="option-label"><input type="radio" name="pq1" value="0"> 4800 baud</label>
+                <label class="option-label"><input type="radio" name="pq1" value="1"> 2400 baud</label>
+                <label class="option-label"><input type="radio" name="pq1" value="0"> 9600 baud</label>
+            </div>
+            <div class="quiz-item">
+                <p class="question-text">Q2. Why is Gray Coding used in QPSK constellation mapping?</p>
+                <label class="option-label"><input type="radio" name="pq2" value="0"> To increase the signal power</label>
+                <label class="option-label"><input type="radio" name="pq2" value="1"> To ensure adjacent symbols differ by only 1 bit</label>
+                <label class="option-label"><input type="radio" name="pq2" value="0"> To sync the carrier frequency</label>
+            </div>
+            <div class="quiz-item">
+                <p class="question-text">Q3. In the QPSK phasor diagram, the dibit '00' typically represents a phase shift of:</p>
+                <label class="option-label"><input type="radio" name="pq3" value="0"> 45°</label>
+                <label class="option-label"><input type="radio" name="pq3" value="0"> 135°</label>
+                <label class="option-label"><input type="radio" name="pq3" value="1"> 225°</label>
+            </div>
+            <div class="quiz-item">
+                <p class="question-text">Q4. The I and Q components in the modulator are combined using:</p>
+                <label class="option-label"><input type="radio" name="pq4" value="1"> Linear Summer</label>
+                <label class="option-label"><input type="radio" name="pq4" value="0"> Multiplier</label>
+                <label class="option-label"><input type="radio" name="pq4" value="0"> Frequency Mixer</label>
+            </div>
+            <div class="quiz-item">
+                <p class="question-text">Q5. Which of the following is a disadvantage of QPSK compared to BPSK?</p>
+                <label class="option-label"><input type="radio" name="pq5" value="0"> Lower spectral efficiency</label>
+                <label class="option-label"><input type="radio" name="pq5" value="1"> Higher receiver complexity</label>
+                <label class="option-label"><input type="radio" name="pq5" value="0"> Poor noise immunity</label>
+            </div>
+            <button type="button" class="cyber-run-btn" onclick="submitTest('postQuiz', 5)">Submit Post-Test</button>
+        </form>
+    </div>
+</section>
+<section id="results" class="page-content">
+    <h2 class="section-title">Results and Observations</h2>
+    
+    <div class="results-container">
+        <div class="theory-block">
+            <h3>Automated Truth Table</h3>
+            <p>The following table is generated based on your simulated bitstream. It maps your input bits to their respective In-phase ($I$) and Quadrature ($Q$) components and the resulting carrier phase.</p>
+            
+            <div id="dynamic-results-table">
+                </div>
+        </div>
+
+        <div class="theory-block">
+            
+            <h3>Observations</h3>
+            <ul class="observation-list">
+                <li><strong>Phase Encoding:</strong> Each unique dibit (pair of bits) results in a specific phase shift of the carrier signal ($45^\circ$, $135^\circ$, $225^\circ$, or $315^\circ$).</li>
+                <li><strong>Orthogonality:</strong> The $I$ and $Q$ components remain independent throughout the process because they are modulated onto carriers that are $90^\circ$ out of phase.</li>
+                <li><strong>Symbol Timing:</strong> It was observed that the symbol duration ($T_s$) is exactly twice the bit duration ($T_b$), confirming that $T_s = 2T_b$.</li>
+                <li><strong>Constellation Mapping:</strong> On the XY-plot (CH5), the four points represent the vector state of the signal, confirming constant envelope modulation (all points are equidistant from the origin).</li>
+            </ul>
+        </div>
+
+        <div class="theory-block">
+             
+        </div>
+
+        <div class="theory-block conclusion-block">
+            <h2 class="section-title">Conclusion</h2>
+            <p>The experiment successfully demonstrates the principles of <b>Quadrature Phase Shift Keying (QPSK)</b>. By splitting the serial bitstream into parallel $I$ and $Q$ channels, we verified that QPSK achieves <b>double the spectral efficiency</b> of BPSK within the same bandwidth. The mapping of dibits to specific phase quadrants was confirmed via the constellation diagram, and the mathematical relationship between bit rate and symbol rate was validated through time-domain analysis.</p>
+        </div>
+    </div>
+</section>
+        </div>
+    </main>
+    <footer class="lab-footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <img src="assets/images/univ_logo.png" alt="PTU Logo" class="footer-logo">
+                <p>Puducherry Technological University<br>Department of Electronics & Communication Engineering</p>
+            </div>
+            <div class="footer-right">
+                <p>&copy; 2025 Virtual Lab. All Rights Reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Contact Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
